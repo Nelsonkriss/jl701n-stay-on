@@ -1,0 +1,36 @@
+JL701N reference-board verification
+SDK commit c7224edcad04e7b0a4831a6f77658589d3ee6e5e
+JieLi Windows toolchain 2.5.3, target pi32v2 r3
+Host simulation with TinyCC 0.9.27 (Windows)
+
+Both builds use CONFIG_BOARD_JL701N_DEMO with a 900-second board timeout.
+Each build used a separate object directory. Both offline link steps exited successfully.
+
+reference-15min-control.elf  CONFIG_DISABLE_BT_IDLE_SHUTDOWN=0
+  573 C units compiled, 6,876,108 bytes linked
+  SHA-256 56d779788a26b885af0b6ccefc976fd8b4275d7842ebbb401e6255b9d7fb3320
+
+reference-keep-on.elf  CONFIG_DISABLE_BT_IDLE_SHUTDOWN=1
+  573 C units compiled, 6,875,192 bytes linked
+  SHA-256 8131a14b9665dd8421272a59c3cf014bd6fd796a197fe9c6b79a0cb544833384
+
+Both links reported the same 28 stack-size warnings in the vendor build.
+ELF hashes identify the local reference builds. Build path and tools can affect the hashes.
+
+Offline test output
+
+PASS  Control powers off at exactly 900 simulated seconds
+PASS  Control cancels on reconnect and rearms on a later disconnect
+PASS  A repeat control request replaces the previous deadline
+PASS  Unconnected for 24 simulated hours with a stored 15-minute timeout
+PASS  Ten disconnect/reconnect cycles and duplicate timer requests
+PASS  Zero, 3-, 15-, and 60-minute stored settings all stay on
+PASS  Bluetooth startup, connect and last-link disconnect route to the tested helpers
+PASS  Two target soft-poweroff timer registrations in the control, zero with the change
+PASS  Target compiler output matches for key dispatch, manual shutdown, battery checking
+      and low-battery event handling. Low-voltage detection is enabled in both builds.
+
+Scope
+The timer functions ran against a simulated clock on the PC.
+The target firmware was linked for the reference board. The retail speaker was not flashed.
+No physical runtime or retail-board compatibility measurement was made.

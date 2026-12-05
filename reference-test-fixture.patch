@@ -1,0 +1,27 @@
+diff --git a/sdk/apps/soundbox/board/br28/board_config.h b/sdk/apps/soundbox/board/br28/board_config.h
+--- a/sdk/apps/soundbox/board/br28/board_config.h
++++ b/sdk/apps/soundbox/board/br28/board_config.h
+@@ -6,5 +6,5 @@
+ */
+ 
+-// #define CONFIG_BOARD_JL701N_DEMO
++#define CONFIG_BOARD_JL701N_DEMO
+ // #define CONFIG_BOARD_JL701N_KBOX      //k歌音箱板级
+ // #define CONFIG_BOARD_JL701N_SOUNDCARD
+@@ -14,5 +14,5 @@
+ // #define CONFIG_BOARD_JL701N_TWS_BOX
+ // #define CONFIG_BOARD_JL701N_UNISOUND_BOX
+-#define CONFIG_BOARD_JL701N_WIRELESS_1TN
++// #define CONFIG_BOARD_JL701N_WIRELESS_1TN
+ // #define CONFIG_BOARD_JL701N_WIRELESS_1T4
+ // #define CONFIG_BOARD_JL701N_WIRELESS_2T1_DUPLEX
+diff --git a/sdk/apps/soundbox/board/br28/board_jl701n_demo/board_jl701n_demo_cfg.h b/sdk/apps/soundbox/board/br28/board_jl701n_demo/board_jl701n_demo_cfg.h
+--- a/sdk/apps/soundbox/board/br28/board_jl701n_demo/board_jl701n_demo_cfg.h
++++ b/sdk/apps/soundbox/board/br28/board_jl701n_demo/board_jl701n_demo_cfg.h
+@@ -869,5 +869,5 @@
+ //                                  系统配置                                         //
+ //*********************************************************************************//
+-#define TCFG_AUTO_SHUT_DOWN_TIME		          0   //没有蓝牙连接自动关机时间
++#define TCFG_AUTO_SHUT_DOWN_TIME                  900   //没有蓝牙连接自动关机时间
+ #define TCFG_SYS_LVD_EN						      1   //电量检测使能
+ #define TCFG_POWER_ON_NEED_KEY				      0	  //是否需要按按键开机配置

@@ -1,0 +1,15 @@
+diff --git a/sdk/apps/soundbox/include/app_config.h b/sdk/apps/soundbox/include/app_config.h
+--- a/sdk/apps/soundbox/include/app_config.h
++++ b/sdk/apps/soundbox/include/app_config.h
+@@ -453,5 +453,11 @@
+ 
+ #include "macro_default.h"
++
++/* Keep this speaker available for reconnection after its last Bluetooth link closes. */
++#if defined(CONFIG_DISABLE_BT_IDLE_SHUTDOWN) && CONFIG_DISABLE_BT_IDLE_SHUTDOWN
++#undef TCFG_AUTO_SHUT_DOWN_TIME
++#define TCFG_AUTO_SHUT_DOWN_TIME 0
++#endif
+ #include "build_error.h"
+ 
+ #endif
